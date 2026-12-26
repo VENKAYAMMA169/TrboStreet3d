@@ -1,0 +1,6 @@
+{
+  "appId": "com.venkayamma.turbostreet3d",
+  "appName": "Turbo Street 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
