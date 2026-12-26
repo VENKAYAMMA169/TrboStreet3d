@@ -171,7 +171,7 @@
       ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(w/2 - tw/2, hy); ctx.lineTo(w/2 - bw/2, h); ctx.moveTo(w/2 + tw/2, hy); ctx.lineTo(w/2 + bw/2, h); ctx.stroke();
       ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.setLineDash([25, 25]); ctx.lineDashOffset = -roff; ctx.lineWidth = 3;
       [-0.16, 0.16].forEach(o => { ctx.beginPath(); ctx.moveTo(w/2 + tw*o, hy); ctx.lineTo(w/2 + bw*o, h); ctx.stroke(); });
-      ctx.setLineDash();
+      ctx.setLineDash([]);
       props.forEach(p => {
         p.z += spd * 1.2; if (p.z > 1000) p.z = 0;
         const pr = p.z / 1000, y = hy + pr * (h - hy), rh = (tw + (bw - tw) * pr) / 2, x = w/2 + p.s * (rh + 25 + pr * 50), sc = 0.25 + pr;
@@ -188,7 +188,7 @@
         }
         if (o.z > 1050) obs.splice(i, 1);
       }
-      const py = h - 90, px = w/2 + (lane - 1) * (bw * 0.31);
+      const py = h - 140, px = w/2 + (lane - 1) * (bw * 0.31);
       ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(px - 40, py + 26, 80, 12);
       ctx.fillStyle = st.col; ctx.fillRect(px - 36, py - 10, 72, 38); ctx.fillStyle = "#0f172a"; ctx.fillRect(px - 24, py - 22, 48, 14); ctx.fillStyle = "#f8fafc"; ctx.fillRect(px - 38, py - 12, 76, 5);
       if (nit) { ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(px - 16, py + 32, 7, 0, Math.PI*2); ctx.arc(px + 16, py + 32, 7, 0, Math.PI*2); ctx.fill(); }
