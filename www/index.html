@@ -1,203 +1,161 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Turbo Street 3D</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body { background: #0f172a; color: #fff; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-    .ad-bar { width: 100%; height: 48px; background: #1e293b; border-bottom: 1px solid #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fbbf24; font-weight: bold; text-align: center; padding: 0 6px; cursor: pointer; }
-    .ad-bar.bot { border-top: 1px solid #334155; border-bottom: none; margin-top: auto; color: #38bdf8; }
-    .scr { display: none; flex: 1; flex-direction: column; overflow-y: auto; padding: 14px; }
-    .scr.on { display: flex; }
-    .center { text-align: center; margin: 8px 0 12px; }
-    .title { font-size: 24px; font-weight: 900; color: #f59e0b; text-transform: uppercase; }
-    .card { background: #1e293b; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #334155; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn:active { transform: scale(0.97); }
-    .red { background: #ef4444; } .gold { background: #f59e0b; color: #000; } .green { background: #10b981; } .blue { background: #3b82f6; } .dark { background: #334155; }
-    input { width: 100%; padding: 11px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
-    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; background: #1e293b; padding: 10px 12px; border-radius: 12px; border: 1px solid #334155; }
-    .badge { background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fbbf24; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: #0f172a; border-radius: 10px; margin-bottom: 8px; border: 1px solid #334155; }
-    #gameScr { padding: 0; overflow: hidden; position: relative; }
-    canvas { width: 100%; height: 100%; display: block; background: #38bdf8; }
-    .hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; z-index: 10; }
-    .hbox { background: rgba(15,23,42,0.85); padding: 6px 10px; border-radius: 8px; border: 1px solid #475569; font-weight: bold; font-size: 12px; }
-    .ctrls { position: absolute; bottom: 18px; left: 15px; right: 15px; display: flex; justify-content: space-between; z-index: 20; }
-    .cgrp { display: flex; gap: 12px; }
-    .cbtn { width: 64px; height: 64px; border-radius: 50%; background: rgba(15,23,42,0.7); border: 2px solid #fff; color: #fff; font-size: 22px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
-    .modal.on { display: flex; }
-    .mbox { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 350px; text-align: center; border: 1px solid #475569; }
-    .stars { font-size: 32px; color: #64748b; cursor: pointer; margin: 12px 0; }
-    .stars span.on { color: #f59e0b; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Turbo Street 3D Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
+body{background:#090d16;color:#fff;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+.ad{height:40px;background:#1e293b;border-bottom:1px solid #f59e0b;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fbbf24;font-weight:bold;cursor:pointer}
+.ad.b{border-top:1px solid #334155;border-bottom:none;margin-top:auto;color:#38bdf8}
+#app{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column}
+.card{background:#151f32;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid #2a3954}
+.btn{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px;font-weight:bold;color:#fff;cursor:pointer}
+.red{background:#ef4444}.gold{background:#fbbf24;color:#000}.green{background:#10b981}.blue{background:#3b82f6}.purp{background:#a855f7}.dark{background:#26334d}
+input{width:100%;padding:10px;margin:4px 0 9px;border-radius:8px;border:1px solid #475569;background:#090d16;color:#fff;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mc{background:#151f32;border:1px solid #334155;border-radius:12px;padding:10px;cursor:pointer}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:#151f32;padding:8px 10px;border-radius:12px;border:1px solid #2a3954}
+.ec{padding:5px 10px;border-radius:14px;background:#1e293b;border:1px solid #334155;font-size:11px;cursor:pointer;display:inline-block;margin-right:5px}
+.ec.on{background:#f59e0b;color:#000;font-weight:bold}
+.it{display:flex;justify-content:space-between;align-items:center;padding:9px;background:#0f172a;border-radius:10px;margin-bottom:7px;border:1px solid #2a3954}
+.hud{position:fixed;top:48px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;z-index:10}
+.hb{background:rgba(9,13,22,.85);padding:5px 8px;border-radius:8px;border:1px solid #475569;font-weight:bold;font-size:11px}
+.ctr{position:fixed;bottom:54px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:20}
+.cb{width:60px;height:60px;border-radius:50%;background:rgba(15,23,42,.8);border:2px solid #fff;color:#fff;font-size:16px;font-weight:bold}
+</style>
 </head>
 <body>
-  <div class="ad-bar" onclick="openAd(false)">🎁 BONUS OFFER: Tap Here for Rewards! / ఉచిత రివార్డుల కోసం నొక్కండి!</div>
+<div class="ad" onclick="openAd(0)">🎁 BONUS OFFER: Tap for Free Rewards! / ఉచిత రివార్డులు!</div>
+<div id="app"></div>
+<div class="ad b" onclick="openAd(0)">🔥 PLAY & WIN MORE REWARDS • Tap Here / ఇక్కడ క్లిక్ చేయండి</div>
+<script>
+const AD="https://uplcm.com",app=document.getElementById("app");
+const AVS=["🏎️","😎","🦁","🔥","👑","🚀","🐯","⚡","🏆","🎯","🐺","💎"];
+const CARS=[
+{id:0,n:"Street GT",t:"c",s:1,c:"#ef4444",a:"#fff",p:0},{id:1,n:"Police Interceptor",t:"p",s:1.12,c:"#1e293b",a:"#fff",p:250},
+{id:2,n:"Viper Muscle V8",t:"m",s:1.22,c:"#3b82f6",a:"#fbbf24",p:450},{id:3,n:"Desert Offroad",t:"b",s:1.3,c:"#f97316",a:"#0f172a",p:700},
+{id:4,n:"Neon Drift GTR",t:"m",s:1.4,c:"#a855f7",a:"#38bdf8",p:1000},{id:5,n:"Formula F1 Pro",t:"f",s:1.52,c:"#eab308",a:"#ef4444",p:1400},
+{id:6,n:"Cyber Armored X",t:"y",s:1.62,c:"#94a3b8",a:"#38bdf8",p:1900},{id:7,n:"Hyperion Jet X",t:"m",s:1.75,c:"#fbbf24",a:"#090d16",p:2500}
+];
+let st={n:"",p:"",e:"",av:"🏎️",coins:500,lvl:1,cid:0,unl:[0],ra:0,wi:0,km:0,rt:0,sp:""},env="day",aid=null,run=0;
+try{const s=localStorage.getItem("ts3d_p");if(s)st={...st,...JSON.parse(s)}}catch(e){}
+const save=()=>{try{localStorage.setItem("ts3d_p",JSON.stringify(st))}catch(e){}};
+const rnk=()=>st.wi>=25?"👑 Legend":st.wi>=12?"🏆 Champion":st.wi>=5?"🔥 Pro":"🏅 Rookie";
+let ac=null;const tone=(f,d)=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=f;gn.gain.value=.07;o.connect(gn);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+function openAd(r){try{window.open(AD,"_blank")}catch(e){location.href=AD}if(r){st.coins+=100;save();tone(650,.2);alert("🎁 +100 Coins Added!");if(!run)showHome()}}
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
+function showLogin(){
+  app.style.padding="12px";app.innerHTML="";
+  app.appendChild(el("div","","<div style='text-align:center;margin:10px 0'><div style='font-size:44px'>🏎️</div><h2 style='color:#f59e0b'>TURBO STREET 3D PRO</h2><p style='font-size:12px;color:#94a3b8'>మల్టీ-మోడ్ హైవే రేసింగ్ గేమ్</p></div>"));
+  const cd=el("div","card","<h3 style='color:#fbbf24;font-size:14px;margin-bottom:8px'>Player Login / లాగిన్</h3>");
+  const i1=el("input");i1.placeholder="Player Name / మీ పేరు";i1.value=st.n;
+  const i2=el("input");i2.type="tel";i2.placeholder="Mobile / మొబైల్";i2.value=st.p;
+  const i3=el("input");i3.type="email";i3.placeholder="Gmail / జీమెయిల్";i3.value=st.e;
+  const b=el("button","btn red","🚀 Start Racing / ప్రారంభించండి");
+  b.onclick=()=>{if(!i1.value.trim())return alert("పేరు రాయండి");st.n=i1.value.trim();st.p=i2.value.trim()||"N/A";st.e=i3.value.trim()||"N/A";save();showHome()};
+  cd.append(i1,i2,i3,b);app.appendChild(cd);
+}
 
-  <div class="scr on" id="authScr">
-    <div class="center"><div style="font-size:48px;">🏎️</div><div class="title">Turbo Street 3D</div><p style="color:#94a3b8; font-size:12px;">టర్బో స్ట్రీట్ 3D • హైవే కార్ రేసింగ్</p></div>
-    <div class="card">
-      <h3 style="margin-bottom:8px; color:#fbbf24; font-size:16px;">Player Login / ప్లేయర్ లాగిన్</h3>
-      <input type="text" id="uName" placeholder="Player Name / మీ పేరు" />
-      <input type="tel" id="uPhone" placeholder="Mobile Number / మొబైల్ నంబర్" />
-      <input type="email" id="uEmail" placeholder="Gmail / జీమెయిల్" />
-      <button type="button" class="btn red" onclick="login()">🚀 Start Racing / ప్రారంభించండి</button>
-    </div>
+function showHome(){
+  run=0;cancelAnimationFrame(aid);app.style.padding="12px";const c=CARS[st.cid]||CARS[0];
+  app.innerHTML=`<div class="bar"><div style="display:flex;align-items:center;gap:8px" onclick="showProf()"><span style="font-size:24px">${st.av}</span><div><b>${st.n}</b><div style="font-size:10px;color:#38bdf8">${rnk()} • Lvl ${st.lvl}</div></div></div><div style="color:#fbbf24;font-weight:bold">🪙 ${st.coins}</div></div>
+  <div style="margin-bottom:10px;white-space:nowrap;overflow-x:auto">
+    <span class="ec ${env=='day'?'on':''}" onclick="env='day';showHome()">☀️ Day</span>
+    <span class="ec ${env=='night'?'on':''}" onclick="env='night';showHome()">🌙 Night</span>
+    <span class="ec ${env=='desert'?'on':''}" onclick="env='desert';showHome()">🏜️ Desert</span>
+    <span class="ec ${env=='rain'?'on':''}" onclick="env='rain';showHome()">🌧️ Rain</span>
   </div>
-
-  <div class="scr" id="homeScr">
-    <div class="bar"><div><div style="font-size:11px; color:#94a3b8;">స్వాగతం / Welcome,</div><div style="font-weight:bold; font-size:15px;" id="dName">Racer</div></div><div class="badge">🪙 <span class="coins">500</span></div></div>
-    <div class="center"><div class="title" style="font-size:20px;">TURBO STREET RACER</div><div style="font-size:12px; color:#38bdf8; margin-top:4px;">Level: <strong id="dLvl">1</strong> | Car: <strong id="dCar">Street GT</strong></div></div>
-    <button type="button" class="btn red" style="padding:15px; font-size:16px; margin-bottom:12px;" onclick="startRace(0, 100, 800)">🏁 PLAY RACE / రేస్ ఆడండి (+100 🪙)</button>
-    <div class="card" style="border-color:#f59e0b;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <div><h4 style="color:#fbbf24; font-size:14px;">🎁 Bonus Coins / బోనస్ కాయిన్స్</h4><p style="font-size:11px; color:#cbd5e1;">Watch Ad / యాడ్ చూసి కాయిన్స్ పొందండి</p></div>
-        <button type="button" class="btn gold" style="width:auto; padding:10px 12px; font-size:13px;" onclick="openAd(true)">▶ +100 🪙</button>
-      </div>
-    </div>
-    <div class="grid">
-      <button type="button" class="btn blue" onclick="go('poolScr')">🏆 Prize Pools<br><span style="font-size:11px;">ప్రైజ్ పూల్స్</span></button>
-      <button type="button" class="btn green" onclick="go('carScr')">🏎️ Upgrades<br><span style="font-size:11px;">కార్ గ్యారేజ్</span></button>
-      <button type="button" class="btn dark" onclick="openRate()">⭐ Rate App<br><span style="font-size:11px;">రేటింగ్ ఇవ్వండి</span></button>
-      <button type="button" class="btn dark" onclick="go('walScr')">💰 Wallet<br><span style="font-size:11px;">వాలెట్ & వివరాలు</span></button>
-    </div>
+  <div class="g2">
+    <div class="mc" style="border-color:#ef4444" onclick="startG('highway',120)"><div style="font-size:20px">🛣️</div><b>Highway Race</b><div style="font-size:10px;color:#94a3b8">కాయిన్స్ & రేస్ (+120 🪙)</div></div>
+    <div class="mc" style="border-color:#3b82f6" onclick="startG('police',150)"><div style="font-size:20px">🚓</div><b>Police Chase</b><div style="font-size:10px;color:#94a3b8">40s తప్పించుకోండి (+150 🪙)</div></div>
+    <div class="mc" style="border-color:#a855f7" onclick="startG('drag',180)"><div style="font-size:20px">🏁</div><b>1v1 Drag Race</b><div style="font-size:10px;color:#94a3b8">పక్క కారుతో పోటీ (+180 🪙)</div></div>
+    <div class="mc" style="border-color:#10b981" onclick="startG('coinrush',0)"><div style="font-size:20px">💰</div><b>60s Coin Rush</b><div style="font-size:10px;color:#94a3b8">60s కాయిన్స్ కలెక్ట్</div></div>
   </div>
-  <div class="scr" id="poolScr">
-    <div class="bar"><button type="button" class="btn dark" style="width:auto; padding:6px 12px;" onclick="go('homeScr')">⬅ Home</button><div class="badge">🪙 <span class="coins">500</span></div></div>
-    <h3 style="margin-bottom:8px; color:#fbbf24;">🏆 Prize Pools / ప్రైజ్ పూల్స్</h3>
-    <div class="item"><div><div style="font-weight:bold; color:#38bdf8;">Bronze Cup</div><div style="font-size:11px; color:#94a3b8;">Entry: 100 🪙 | 1000m</div></div><button type="button" class="btn gold" style="width:auto; padding:8px 12px; font-size:13px;" onclick="pool(100, 250, 1000)">Win 250 🪙</button></div>
-    <div class="item"><div><div style="font-weight:bold; color:#a855f7;">Silver League</div><div style="font-size:11px; color:#94a3b8;">Entry: 300 🪙 | 1500m</div></div><button type="button" class="btn gold" style="width:auto; padding:8px 12px; font-size:13px;" onclick="pool(300, 800, 1500)">Win 800 🪙</button></div>
-    <div class="item"><div><div style="font-weight:bold; color:#ef4444;">Gold Grand Prix</div><div style="font-size:11px; color:#94a3b8;">Entry: 500 🪙 | 2000m</div></div><button type="button" class="btn gold" style="width:auto; padding:8px 12px; font-size:13px;" onclick="pool(500, 1500, 2000)">Win 1500 🪙</button></div>
+  <div class="g2">
+    <button class="btn gold" onclick="doSpin()">🎡 Daily Spin</button>
+    <button class="btn green" onclick="showCars()">🏎️ 8 Cars (${c.n})</button>
+    <button class="btn blue" onclick="showProf()">👤 My Profile</button>
+    <button class="btn purp" onclick="openAd(1)">🎁 Free +100 🪙</button>
   </div>
+  <button class="btn dark" onclick="doRate()">⭐ Rate App (+50 🪙)</button>`;
+}
 
-  <div class="scr" id="carScr">
-    <div class="bar"><button type="button" class="btn dark" style="width:auto; padding:6px 12px;" onclick="go('homeScr')">⬅ Home</button><div class="badge">🪙 <span class="coins">500</span></div></div>
-    <h3 style="margin-bottom:8px; color:#10b981;">🏎️ Car Upgrades / కార్ గ్యారేజ్</h3>
-    <div class="item"><div><div style="font-weight:bold; color:#ef4444;">Street GT</div><div style="font-size:11px; color:#94a3b8;">Speed: Normal | Free</div></div><button type="button" class="btn green" style="width:auto; padding:8px 12px; font-size:13px;" onclick="car('Street GT', 1, '#ef4444', 0)">Select</button></div>
-    <div class="item"><div><div style="font-weight:bold; color:#3b82f6;">Viper Turbo V8</div><div style="font-size:11px; color:#94a3b8;">Speed: +25% | 400 🪙</div></div><button type="button" class="btn gold" style="width:auto; padding:8px 12px; font-size:13px;" onclick="car('Viper Turbo V8', 1.25, '#3b82f6', 400)">Buy / Select</button></div>
-    <div class="item"><div><div style="font-weight:bold; color:#f59e0b;">Hyperion X-Pro</div><div style="font-size:11px; color:#94a3b8;">Speed: +50% | 900 🪙</div></div><button type="button" class="btn gold" style="width:auto; padding:8px 12px; font-size:13px;" onclick="car('Hyperion X-Pro', 1.5, '#f59e0b', 900)">Buy / Select</button></div>
-  </div>
+function doSpin(){const td=new Date().toDateString();if(st.sp===td)return alert("⏳ ఈరోజు స్పిన్ అయిపోయింది! రేపు రండి.");const w=[50,100,150,200,300][Math.floor(Math.random()*5)];st.sp=td;st.coins+=w;save();tone(800,.3);alert("🎡 Daily Spin Won: +"+w+" Coins!");showHome()}
+function doRate(){if(!st.rt){st.coins+=50;st.rt=1;save();alert("⭐⭐⭐⭐⭐ Thank you! +50 Coins Added!");showHome()}else alert("⭐⭐⭐⭐⭐ Already Rated!")}
 
-  <div class="scr" id="walScr">
-    <div class="bar"><button type="button" class="btn dark" style="width:auto; padding:6px 12px;" onclick="go('homeScr')">⬅ Home</button><div class="badge">🪙 <span class="coins">500</span></div></div>
-    <div class="card">
-      <h4 style="color:#fbbf24; margin-bottom:8px;">👤 Player Profile / ప్రొఫైల్</h4>
-      <p style="font-size:13px; margin-bottom:5px;">Name: <strong id="pName">-</strong></p>
-      <p style="font-size:13px; margin-bottom:5px;">Mobile: <strong id="pPhone">-</strong></p>
-      <p style="font-size:13px; margin-bottom:5px;">Email: <strong id="pEmail">-</strong></p>
-      <p style="font-size:13px; color:#fbbf24;">Coins: <strong class="coins">500</strong> 🪙</p>
-    </div>
-    <button type="button" class="btn red" onclick="go('authScr')">🚪 Logout / లాగౌట్</button>
-  </div>
+function showCars(){
+  app.innerHTML=`<div class="bar"><button class="btn dark" style="width:auto;padding:5px 10px" onclick="showHome()">⬅ Home</button><b style="color:#fbbf24">🪙 ${st.coins}</b></div><h3 style="color:#10b981;font-size:14px;margin-bottom:8px">🏎️ 8 Model Cars Garage</h3>`+
+  CARS.map(x=>{const o=st.unl.includes(x.id),a=st.cid===x.id;return`<div class="it"><div><b style="color:${x.c=='#1e293b'?'#38bdf8':x.c}">${x.n}</b><div style="font-size:11px;color:#94a3b8">Speed: ${Math.round(x.s*100)}% • ${o?'Owned':x.p+' 🪙'}</div></div><button class="btn ${a?'dark':o?'green':'gold'}" style="width:auto;padding:6px 12px" onclick="buyC(${x.id})">${a?'Active':o?'Select':'Buy'}</button></div>`}).join("");
+}
+function buyC(i){const c=CARS[i];if(st.unl.includes(i)){st.cid=i;save();showCars()}else if(st.coins>=c.p){st.coins-=c.p;st.unl.push(i);st.cid=i;tone(720,.2);save();alert("🎉 Unlocked "+c.n);showCars()}else alert("❌ కాయిన్స్ సరిపోవు!")}
+function showProf(){
+  app.innerHTML=`<div class="bar"><button class="btn dark" style="width:auto;padding:5px 10px" onclick="showHome()">⬅ Home</button><b style="color:#fbbf24">🪙 ${st.coins}</b></div>
+  <div class="card" style="text-align:center"><div style="font-size:40px">${st.av}</div><h3 style="color:#fbbf24">${st.n}</h3><div style="font-size:11px;color:#38bdf8">${rnk()}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px">
+    <div style="background:#090d16;padding:6px;border-radius:8px"><b>${st.ra}</b><div style="font-size:10px;color:#94a3b8">Races</div></div>
+    <div style="background:#090d16;padding:6px;border-radius:8px"><b>${st.wi}</b><div style="font-size:10px;color:#94a3b8">Wins</div></div>
+    <div style="background:#090d16;padding:6px;border-radius:8px"><b>${st.km.toFixed(1)}</b><div style="font-size:10px;color:#94a3b8">KM</div></div>
+  </div></div>`;
+  const cd=el("div","card","<div style='margin-bottom:8px'>"+AVS.map(a=>`<span style='font-size:22px;padding:4px;cursor:pointer;border:${st.av==a?'2px solid #f59e0b':'none'};border-radius:8px' onclick="st.av='${a}';save();showProf()">${a}</span>`).join("")+"</div>");
+  const i1=el("input");i1.value=st.n;const i2=el("input");i2.value=st.p;const i3=el("input");i3.value=st.e;
+  const b=el("button","btn green","💾 Save Profile");
+  b.onclick=()=>{if(!i1.value.trim())return alert("పేరు రాయండి");st.n=i1.value.trim();st.p=i2.value.trim();st.e=i3.value.trim();save();alert("✅ Saved!");showProf()};
+  cd.append(i1,i2,i3,b);app.appendChild(cd);
+}
 
-  <div class="scr" id="gameScr">
-    <div class="hud"><div class="hbox">🏁 <span id="hDist">0</span>/<span id="hTarg">800</span>m</div><div class="hbox">⚡ <span id="hSpd">120</span> km/h</div><div class="hbox" style="pointer-events:auto; background:#ef4444;" onclick="exitRace()">✖ Exit</div></div>
-    <canvas id="cv"></canvas>
-    <div class="ctrls"><div class="cgrp"><button type="button" class="cbtn" id="bLeft">⬅</button><button type="button" class="cbtn" id="bRight">➡</button></div><div class="cgrp"><button type="button" class="cbtn" style="background:rgba(245,158,11,0.7);" id="bNitro">🔥 NITRO</button></div></div>
-  </div>
+function drawC(ctx,x,y,sc,c,nit,tk){
+  ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(-44,24,88,12);
+  ctx.fillStyle="#090d16";const tw=c.t==="b"?10:7;ctx.fillRect(-42,-8,tw,16);ctx.fillRect(42-tw,-8,tw,16);ctx.fillRect(-42,12,tw,16);ctx.fillRect(42-tw,12,tw,16);
+  ctx.fillStyle=c.c;
+  if(c.t==="f"){ctx.fillRect(-16,-28,32,54);ctx.fillStyle=c.a;ctx.fillRect(-36,-26,72,8);ctx.fillRect(-34,20,68,8)}
+  else if(c.t==="y"){ctx.beginPath();ctx.moveTo(-36,26);ctx.lineTo(-34,-8);ctx.lineTo(0,-28);ctx.lineTo(34,-8);ctx.lineTo(36,26);ctx.fill();ctx.fillStyle=c.a;ctx.fillRect(-32,-6,64,4)}
+  else{ctx.fillRect(-36,-12,72,38);ctx.fillStyle="#0f172a";ctx.fillRect(-24,-24,48,14);ctx.fillStyle=c.a;ctx.fillRect(-38,-14,76,5);if(c.t==="m")ctx.fillRect(-36,22,72,5);if(c.t==="p"){ctx.fillStyle=Math.floor(tk/8)%2?"#ef4444":"#3b82f6";ctx.fillRect(-18,-28,16,5);ctx.fillStyle=Math.floor(tk/8)%2?"#3b82f6":"#ef4444";ctx.fillRect(2,-28,16,5)}}
+  ctx.fillStyle="#ef4444";ctx.fillRect(-30,20,12,4);ctx.fillRect(18,20,12,4);
+  if(nit){ctx.fillStyle="#38bdf8";ctx.beginPath();ctx.arc(-16,34,8,0,6.28);ctx.arc(16,34,8,0,6.28);ctx.fill()}
+  ctx.restore();
+}
 
-  <div class="modal" id="rateMod"><div class="mbox"><h3 style="color:#fbbf24;">⭐ Rate Turbo Street 3D</h3><p style="font-size:12px; color:#cbd5e1; margin-top:6px;">5 స్టార్ రేటింగ్ ఇచ్చి +50 కాయిన్స్ పొందండి!</p><div class="stars" id="sBox"><span onclick="setS(1)">★</span><span onclick="setS(2)">★</span><span onclick="setS(3)">★</span><span onclick="setS(4)">★</span><span onclick="setS(5)">★</span></div><button type="button" class="btn gold" onclick="subRate()">Submit (+50 🪙)</button><button type="button" class="btn dark" style="margin-top:8px;" onclick="document.getElementById('rateMod').classList.remove('on')">Close</button></div></div>
-  <div class="modal" id="resMod"><div class="mbox"><h2 id="rTit" style="color:#10b981; margin-bottom:8px;">🏆 You Won!</h2><p id="rMsg" style="font-size:14px; color:#e2e8f0; margin-bottom:15px;">+100 Coins Added!</p><button type="button" class="btn red" onclick="closeRes()">Continue / కొనసాగండి</button></div></div>
-  <div class="ad-bar bot" onclick="openAd(false)">🔥 PLAY & WIN MORE REWARDS • Tap Here / ఇక్కడ క్లిక్ చేయండి</div>
-  <script>
-    const AD_LINK = "https://uplcm.com";
-    function openAd(r) {
-      try { window.open(AD_LINK, "_blank"); } catch (e) { window.location.href = AD_LINK; }
-      if (r) { st.coins += 100; save(); tone(600, 0.2); alert("🎁 +100 Coins Added! / 100 కాయిన్స్ జమ అయ్యాయి!"); }
-    }
-    let st = { name: "", phone: "", email: "", coins: 500, lvl: 1, car: "Street GT", mult: 1, col: "#ef4444", unl: ["Street GT"], rated: false };
-    try { const s = localStorage.getItem("ts3d_v3"); if (s) st = { ...st, ...JSON.parse(s) }; } catch (e) {}
-    function save() { try { localStorage.setItem("ts3d_v3", JSON.stringify(st)); } catch (e) {} ui(); }
-    function ui() {
-      document.getElementById("dName").innerText = st.name || "Racer"; document.getElementById("dLvl").innerText = st.lvl; document.getElementById("dCar").innerText = st.car;
-      document.getElementById("pName").innerText = st.name || "-"; document.getElementById("pPhone").innerText = st.phone || "-"; document.getElementById("pEmail").innerText = st.email || "-";
-      document.querySelectorAll(".coins").forEach(e => e.innerText = st.coins);
-    }
-    let actx = null;
-    function tone(f, d) { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; g.gain.value = 0.08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d); } catch (e) {} }
-    function go(id) { document.querySelectorAll(".scr").forEach(s => s.classList.remove("on")); document.getElementById(id).classList.add("on"); ui(); }
-    function login() {
-      const n = document.getElementById("uName").value.trim();
-      if (!n) { alert("దయచేసి మీ పేరు రాయండి / Enter your Name"); return; }
-      st.name = n; st.phone = document.getElementById("uPhone").value.trim() || "N/A"; st.email = document.getElementById("uEmail").value.trim() || "N/A";
-      tone(520, 0.15); save(); go("homeScr");
-    }
-    window.addEventListener("DOMContentLoaded", () => { if (st.name) { document.getElementById("uName").value = st.name; ui(); } });
-    function car(name, mult, col, cost) {
-      if (st.unl.includes(name)) { st.car = name; st.mult = mult; st.col = col; save(); alert("✅ " + name + " selected!"); }
-      else if (st.coins >= cost) { st.coins -= cost; st.unl.push(name); st.car = name; st.mult = mult; st.col = col; tone(700, 0.2); save(); alert("🎉 Unlocked " + name + "!"); }
-      else { alert("❌ కాయిన్స్ సరిపోవు / Not enough coins!"); }
-    }
-    function pool(entry, reward, dist) {
-      if (st.coins < entry) { alert("❌ కాయిన్స్ సరిపోవు / Not enough coins!"); return; }
-      st.coins -= entry; save(); startRace(entry, reward, dist);
-    }
-    function openRate() { document.getElementById("rateMod").classList.add("on"); setS(5); }
-    function setS(n) { document.querySelectorAll("#sBox span").forEach((el, i) => el.classList.toggle("on", i < n)); }
-    function subRate() { if (!st.rated) { st.coins += 50; st.rated = true; save(); alert("⭐ +50 Bonus Coins Added!"); } else { alert("⭐ Thank you!"); } document.getElementById("rateMod").classList.remove("on"); }
-
-    const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
-    let aid = null, run = false, lane = 1, roff = 0, dist = 0, targ = 800, winC = 100, nit = false, obs = [], props = [];
-    function startRace(entry, reward, tDist) {
-      winC = reward; targ = tDist || (800 + (st.lvl - 1) * 200); dist = 0; lane = 1; obs = []; props = []; run = true;
-      go("gameScr"); cv.width = window.innerWidth; cv.height = window.innerHeight - 96; document.getElementById("hTarg").innerText = targ;
-      for (let i = 0; i < 8; i++) props.push({ z: i * 125, s: i % 2 === 0 ? -1 : 1, t: i % 3 === 0 ? "h" : "t" });
-      if (aid) cancelAnimationFrame(aid); loop();
-    }
-    function exitRace() { run = false; cancelAnimationFrame(aid); go("homeScr"); }
-    function closeRes() { document.getElementById("resMod").classList.remove("on"); openAd(false); go("homeScr"); }
-    document.getElementById("bLeft").ontouchstart = (e) => { e.preventDefault(); if (lane > 0) { lane--; tone(300, 0.06); } };
-    document.getElementById("bLeft").onclick = () => { if (lane > 0) lane--; };
-    document.getElementById("bRight").ontouchstart = (e) => { e.preventDefault(); if (lane < 2) { lane++; tone(300, 0.06); } };
-    document.getElementById("bRight").onclick = () => { if (lane < 2) lane++; };
-    const bn = document.getElementById("bNitro");
-    bn.ontouchstart = (e) => { e.preventDefault(); nit = true; tone(650, 0.12); }; bn.ontouchend = () => nit = false; bn.onmousedown = () => nit = true; bn.onmouseup = () => nit = false;
-
-    function loop() {
-      if (!run) return;
-      const w = cv.width, h = cv.height, hy = h * 0.34, spd = (6 + st.lvl * 0.4) * st.mult * (nit ? 1.6 : 1);
-      dist += spd * 0.35; roff = (roff + spd * 1.5) % 60;
-      document.getElementById("hDist").innerText = Math.floor(dist); document.getElementById("hSpd").innerText = Math.floor(spd * 22);
-      ctx.fillStyle = "#0284c7"; ctx.fillRect(0, 0, w, hy);
-      ctx.fillStyle = "#fde047"; ctx.beginPath(); ctx.arc(w * 0.8, hy * 0.35, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#15803d"; ctx.fillRect(0, hy, w, h - hy);
-      const tw = w * 0.22, bw = w * 0.92;
-      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.moveTo(w/2 - tw/2, hy); ctx.lineTo(w/2 + tw/2, hy); ctx.lineTo(w/2 + bw/2, h); ctx.lineTo(w/2 - bw/2, h); ctx.fill();
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(w/2 - tw/2, hy); ctx.lineTo(w/2 - bw/2, h); ctx.moveTo(w/2 + tw/2, hy); ctx.lineTo(w/2 + bw/2, h); ctx.stroke();
-      ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.setLineDash([25, 25]); ctx.lineDashOffset = -roff; ctx.lineWidth = 3;
-      [-0.16, 0.16].forEach(o => { ctx.beginPath(); ctx.moveTo(w/2 + tw*o, hy); ctx.lineTo(w/2 + bw*o, h); ctx.stroke(); });
-      ctx.setLineDash([]);
-      props.forEach(p => {
-        p.z += spd * 1.2; if (p.z > 1000) p.z = 0;
-        const pr = p.z / 1000, y = hy + pr * (h - hy), rh = (tw + (bw - tw) * pr) / 2, x = w/2 + p.s * (rh + 25 + pr * 50), sc = 0.25 + pr;
-        if (p.t === "t") { ctx.fillStyle = "#78350f"; ctx.fillRect(x - 4*sc, y - 14*sc, 8*sc, 16*sc); ctx.fillStyle = "#22c55e"; ctx.beginPath(); ctx.arc(x, y - 20*sc, 16*sc, 0, Math.PI * 2); ctx.fill(); }
-        else { ctx.fillStyle = "#f8fafc"; ctx.fillRect(x - 18*sc, y - 24*sc, 36*sc, 24*sc); ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.moveTo(x - 22*sc, y - 24*sc); ctx.lineTo(x, y - 40*sc); ctx.lineTo(x + 22*sc, y - 24*sc); ctx.fill(); }
-      });
-      if (Math.random() < 0.022 && obs.length < 3) { const cols = ["#38bdf8", "#a855f7", "#eab308", "#ec4899"]; obs.push({ l: Math.floor(Math.random() * 3), z: 0, c: cols[Math.floor(Math.random() * cols.length)] }); }
-      for (let i = obs.length - 1; i >= 0; i--) {
-        const o = obs[i]; o.z += spd * 0.95;
-        const pr = o.z / 1000, y = hy + pr * (h - hy), rw = tw + (bw - tw) * pr, x = w/2 + (o.l - 1) * (rw * 0.31), cw = 34 + pr * 44, ch = 20 + pr * 28;
-        ctx.fillStyle = o.c; ctx.fillRect(x - cw/2, y - ch, cw, ch); ctx.fillStyle = "#0f172a"; ctx.fillRect(x - cw*0.35, y - ch*0.85, cw*0.7, ch*0.35);
-        if (pr > 0.78 && pr < 0.92 && o.l === lane) {
-          run = false; tone(140, 0.35); document.getElementById("rTit").innerText = "💥 Crash! / యాక్సిడెంట్!"; document.getElementById("rTit").style.color = "#ef4444"; document.getElementById("rMsg").innerText = "మళ్లీ ప్రయత్నించండి! / Try again!"; document.getElementById("resMod").classList.add("on"); return;
-        }
-        if (o.z > 1050) obs.splice(i, 1);
-      }
-      const py = h - 140, px = w/2 + (lane - 1) * (bw * 0.31);
-      ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(px - 40, py + 26, 80, 12);
-      ctx.fillStyle = st.col; ctx.fillRect(px - 36, py - 10, 72, 38); ctx.fillStyle = "#0f172a"; ctx.fillRect(px - 24, py - 22, 48, 14); ctx.fillStyle = "#f8fafc"; ctx.fillRect(px - 38, py - 12, 76, 5);
-      if (nit) { ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(px - 16, py + 32, 7, 0, Math.PI*2); ctx.arc(px + 16, py + 32, 7, 0, Math.PI*2); ctx.fill(); }
-      if (dist >= targ) {
-        run = false; st.coins += winC; st.lvl += 1; save(); tone(780, 0.35); document.getElementById("rTit").innerText = "🏆 You Won! / గెలిచారు!"; document.getElementById("rTit").style.color = "#10b981"; document.getElementById("rMsg").innerText = "+" + winC + " Coins Added! (Level " + st.lvl + ")"; document.getElementById("resMod").classList.add("on"); return;
-      }
-      aid = requestAnimationFrame(loop);
-    }
-  </script>
+function startG(md,wC){
+  app.style.padding="0";
+  app.innerHTML=`<div class="hud"><div class="hb" id="hL">0</div><div class="hb" id="hM">🪙 +0</div><div class="hb" id="hS">⚡ 120</div><div class="hb" style="pointer-events:auto;background:#ef4444" onclick="showHome()">✖</div></div><canvas id="cv"></canvas><div class="ctr"><div style="display:flex;gap:10px"><button class="cb" id="bL">⬅</button><button class="cb" id="bR">➡</button></div><button class="cb" style="background:rgba(245,158,11,.85);font-size:12px" id="bN">🔥<br>NITRO</button></div>`;
+  const cv=document.getElementById("cv"),ctx=cv.getContext("2d");cv.width=app.clientWidth||innerWidth;cv.height=app.clientHeight||(innerHeight-80);
+  let ln=1,rof=0,dst=0,trg=800+(st.lvl-1)*200,rC=0,tmr=md==="coinrush"?60:md==="police"?40:0,nit=0,tk=0,obs=[],cns=[],prs=[],rz=0,bmp=0;run=1;
+  for(let i=0;i<8;i++)prs.push({z:i*125,s:i%2?-1:1,t:i%3?"t":"h"});
+  document.getElementById("bL").ontouchstart=e=>{e.preventDefault();if(ln>0){ln--;tone(300,.05)}};document.getElementById("bL").onclick=()=>{if(ln>0)ln--};
+  document.getElementById("bR").ontouchstart=e=>{e.preventDefault();if(ln<2){ln++;tone(300,.05)}};document.getElementById("bR").onclick=()=>{if(ln<2)ln++};
+  const bn=document.getElementById("bN");bn.ontouchstart=e=>{e.preventDefault();nit=1;tone(650,.1)};bn.ontouchend=()=>nit=0;bn.onmousedown=()=>nit=1;bn.onmouseup=()=>nit=0;
+  function endG(w,msg){run=0;st.ra++;st.km+=dst/1000;const tot=(w?wC:0)+rC;st.coins+=tot;if(w){st.wi++;st.lvl++;tone(780,.35)}else tone(150,.35);save();alert(msg+" (+"+tot+" Coins)");openAd(0);showHome()}
+  function loop(){
+    if(!run)return;tk++;const w=cv.width,h=cv.height,hy=h*.34,pc=CARS[st.cid]||CARS[0];if(bmp>0)bmp--;
+    const spd=(6.2+st.lvl*.35)*pc.s*(nit?1.55:1)*(bmp?.5:1);dst+=spd*.35;rof=(rof+spd*1.5)%60;if(tmr>0&&tk%60===0)tmr--;
+    document.getElementById("hL").innerText=(md==="police"||md==="coinrush")?"⏱️ "+tmr+"s":"🏁 "+Math.floor(dst)+"/"+trg+"m";
+    document.getElementById("hM").innerText="🪙 +"+rC;document.getElementById("hS").innerText="⚡ "+Math.floor(spd*22);
+    ctx.fillStyle=env==="night"?"#090d16":env==="desert"?"#ea580c":env==="rain"?"#334155":"#0284c7";ctx.fillRect(0,0,w,hy);
+    ctx.fillStyle=env==="night"?"#f8fafc":"#fde047";ctx.beginPath();ctx.arc(w*.8,hy*.35,20,0,6.28);ctx.fill();
+    ctx.fillStyle=env==="night"?"#064e3b":env==="desert"?"#d97706":env==="rain"?"#1e293b":"#15803d";ctx.fillRect(0,hy,w,h-hy);
+    const tw=w*.22,bw=w*.92;ctx.fillStyle=env==="night"?"#111827":"#1e293b";ctx.beginPath();ctx.moveTo(w/2-tw/2,hy);ctx.lineTo(w/2+tw/2,hy);ctx.lineTo(w/2+bw/2,h);ctx.lineTo(w/2-bw/2,h);ctx.fill();
+    ctx.strokeStyle=env==="night"?"#38bdf8":"#f59e0b";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(w/2-tw/2,hy);ctx.lineTo(w/2-bw/2,h);ctx.moveTo(w/2+tw/2,hy);ctx.lineTo(w/2+bw/2,h);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.6)";ctx.setLineDash([25,25]);ctx.lineDashOffset=-rof;ctx.lineWidth=3;[-.16,.16].forEach(o=>{ctx.beginPath();ctx.moveTo(w/2+tw*o,hy);ctx.lineTo(w/2+bw*o,h);ctx.stroke()});ctx.setLineDash([]);
+    prs.forEach(p=>{p.z+=spd*1.2;if(p.z>1000)p.z=0;const pr=p.z/1000,y=hy+pr*(h-hy),rh=(tw+(bw-tw)*pr)/2,x=w/2+p.s*(rh+24+pr*48),sc=.25+pr;if(env==="desert"){ctx.fillStyle="#166534";ctx.fillRect(x-4*sc,y-24*sc,8*sc,24*sc)}else if(p.t==="t"){ctx.fillStyle="#78350f";ctx.fillRect(x-4*sc,y-14*sc,8*sc,16*sc);ctx.fillStyle="#22c55e";ctx.beginPath();ctx.arc(x,y-20*sc,16*sc,0,6.28);ctx.fill()}else{ctx.fillStyle="#f8fafc";ctx.fillRect(x-18*sc,y-24*sc,36*sc,24*sc);ctx.fillStyle="#dc2626";ctx.beginPath();ctx.moveTo(x-22*sc,y-24*sc);ctx.lineTo(x,y-40*sc);ctx.lineTo(x+22*sc,y-24*sc);ctx.fill()}});
+    if(Math.random()<(md==="coinrush"?.09:.03)&&cns.length<6)cns.push({l:Math.floor(Math.random()*3),z:0});
+    for(let i=cns.length-1;i>=0;i--){const c=cns[i];c.z+=spd*1.1;const pr=c.z/1000,y=hy+pr*(h-hy),rw=tw+(bw-tw)*pr,x=w/2+(c.l-1)*(rw*.31),r=7+pr*10;ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(x,y-r,r,0,6.28);ctx.fill();if(pr>.72&&pr<.88&&c.l===ln){rC+=5;tone(900,.06);cns.splice(i,1);continue}if(c.z>1050)cns.splice(i,1)}
+    if(md==="drag"){rz+=((6.5+st.lvl*.38)*1.25-spd)*2.5;const rp=Math.max(.15,Math.min(.95,.78-rz/600)),ry=hy+rp*(h-hy),rw=tw+(bw-tw)*rp,rx=w/2+(ln===2?-1:1)*(rw*.31);drawC(ctx,rx,ry-15,.4+rp*.55,CARS[Math.min(7,st.lvl)],0,tk)}
+    if(md!=="drag"){if(Math.random()<(md==="coinrush"?.012:.022)&&obs.length<3)obs.push({l:Math.floor(Math.random()*3),z:0,c:["#38bdf8","#a855f7","#eab308","#ec4899"][Math.floor(Math.random()*4)]});for(let i=obs.length-1;i>=0;i--){const o=obs[i];o.z+=spd*.95;const pr=o.z/1000,y=hy+pr*(h-hy),rw=tw+(bw-tw)*pr,x=w/2+(o.l-1)*(rw*.31),cw=34+pr*44,ch=20+pr*28;ctx.fillStyle=o.c;ctx.fillRect(x-cw/2,y-ch,cw,ch);if(pr>.72&&pr<.86&&o.l===ln){if(md==="coinrush"){bmp=35;tone(200,.15);obs.splice(i,1);continue}return endG(0,"💥 Crash! / యాక్సిడెంట్!")}if(o.z>1050)obs.splice(i,1)}}
+    const py=h-145,px=w/2+(ln-1)*(bw*.31);
+    if(env==="night"){ctx.fillStyle="rgba(253,224,71,.22)";ctx.beginPath();ctx.moveTo(px-22,py-15);ctx.lineTo(px-65,py-150);ctx.lineTo(px+65,py-150);ctx.lineTo(px+22,py-15);ctx.fill()}
+    drawC(ctx,px,py,1,pc,nit,tk);
+    if(md==="police"){drawC(ctx,w/2+(ln-1)*(bw*.28)+Math.sin(tk*.1)*14,h-65,.9,CARS[1],1,tk);if(tk%30===0)tone(tk%60?580:750,.12)}
+    if(env==="rain"){ctx.strokeStyle="rgba(186,230,253,.5)";ctx.lineWidth=1.5;for(let r=0;r<35;r++){const rx=(r*73+tk*7)%w,ry=(r*97+tk*18)%h;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-4,ry+14);ctx.stroke()}}
+    if((md==="highway"||md==="drag")&&dst>=trg){const dw=md==="drag"?rz<=0:1;return endG(dw,dw?"🏆 You Won! / గెలిచారు!":"🥈 2nd Place!")}
+    if((md==="police"||md==="coinrush")&&tmr<=0)return endG(1,"🏆 Time Up! You Won!");
+    aid=requestAnimationFrame(loop);
+  }
+  loop();
+}
+st.n?showHome():showLogin();
+</script>
 </body>
 </html>
+
 
