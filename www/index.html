@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="referrer" content="no-referrer">
 <title>Turbo Street 3D Pro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
@@ -30,7 +30,7 @@ input{width:100%;padding:10px;margin:4px 0 9px;border-radius:8px;border:1px soli
 <div id="app"></div>
 <div class="ad b" onclick="openAd(0)">🔥 PLAY & WIN MORE REWARDS • Tap Here / ఇక్కడ క్లిక్ చేయండి</div>
 <script>
-const AD="https://uplcm.com",app=document.getElementById("app");
+const AD="https://uplcm.com/4/12565914",app=document.getElementById("app");
 const AVS=["🏎️","😎","🦁","🔥","👑","🚀","🐯","⚡","🏆","🎯","🐺","💎"];
 const CARS=[
 {id:0,n:"Street GT",t:"c",s:1,c:"#ef4444",a:"#fff",p:0},{id:1,n:"Police Interceptor",t:"p",s:1.12,c:"#1e293b",a:"#fff",p:250},
@@ -43,7 +43,7 @@ try{const s=localStorage.getItem("ts3d_p");if(s)st={...st,...JSON.parse(s)}}catc
 const save=()=>{try{localStorage.setItem("ts3d_p",JSON.stringify(st))}catch(e){}};
 const rnk=()=>st.wi>=25?"👑 Legend":st.wi>=12?"🏆 Champion":st.wi>=5?"🔥 Pro":"🏅 Rookie";
 let ac=null;const tone=(f,d)=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=f;gn.gain.value=.07;o.connect(gn);gn.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
-function openAd(r){try{window.open(AD,"_blank")}catch(e){location.href=AD}if(r){st.coins+=100;save();tone(650,.2);alert("🎁 +100 Coins Added!");if(!run)showHome()}}
+function openAd(r){try{const a=document.createElement("a");a.href=AD;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();document.body.removeChild(a)}catch(e){window.open(AD,"_system")}if(r){st.coins+=100;save();tone(650,.2);alert("🎁 +100 Coins Added!");if(!run)showHome()}}
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
 function showLogin(){
   app.style.padding="12px";app.innerHTML="";
