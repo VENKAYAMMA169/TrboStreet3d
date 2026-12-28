@@ -231,6 +231,6 @@ function loop(){
   }
   if(has3D) renderer.render(scene,camera);
 }
-lp(); window.addEventListener('resize',()=>{if(!has3D)return;camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+loop(); window.addEventListener('resize',()=>{if(!has3D)return;camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
 
 
