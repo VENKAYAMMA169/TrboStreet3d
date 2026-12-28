@@ -164,4 +164,73 @@ function renderUI(){
     tabs.appendChild(el('button',btnCss+'background:'+(aMode==='login'?'#2563eb':'#1e293b'),'Login / లాగిన్',()=>{aMode='login';renderUI();}));
     tabs.appendChild(el('button',btnCss+'background:'+(aMode==='signup'?'#2563eb':'#1e293b'),'Signup / కొత్త ఖాతా',()=>{aMode='signup';renderUI();}));
     f.appendChild(tabs);
+        if(aMode==='signup'){ const i1=el('input','width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:10px;'); i1.id='inName'; i1.placeholder='Player Name / పేరు'; f.appendChild(i1); }
+    const i2=el('input','width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:10px;'); i2.id='inUser'; i2.placeholder='Email or Mobile / ఈమెయిల్'; f.appendChild(i2);
+    const i3=el('input','width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#fff;margin-bottom:12px;'); i3.id='inPass'; i3.type='password'; i3.placeholder='Password / పాస్‌వర్డ్'; f.appendChild(i3);
+    f.appendChild(el('button',btnCss+'background:#059669;width:100%;','Continue to Game ▶',doAuth));
+    f.appendChild(el('button',btnCss+'background:#334155;width:100%;margin-top:8px;','Play as Guest / గెస్ట్',()=>{screen='menu';renderUI();}));
+    wrap.appendChild(f); root.appendChild(wrap);
+  }
+  else if(screen==='play'){
+    const hud=el('div','position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:12px;pointer-events:none;');
+    const top=el('div','display:flex;justify-content:space-between;align-items:center;');
+    const p1=el('span','background:rgba(15,23,42,0.85);border:1px solid #38bdf8;padding:7px 11px;border-radius:12px;font-weight:800;font-size:12px;','Score: 0 | 🪙 0'); p1.id='hScoreBox';
+    const p2=el('span','background:rgba(15,23,42,0.85);border:1px solid #38bdf8;padding:7px 11px;border-radius:12px;font-weight:800;font-size:12px;',mode==='highway'?'🛣️ Highway':'⏱️ '+tLeft+'s'); p2.id='hTime';
+    const rBtns=el('div','display:flex;gap:5px;pointer-events:auto;');
+    rBtns.appendChild(el('button','border:none;background:#2563eb;color:#fff;padding:8px 10px;border-radius:10px;font-weight:800;','🎥 CAM',nextCam));
+    rBtns.appendChild(el('button','border:none;background:#ef4444;color:#fff;padding:8px 10px;border-radius:10px;font-weight:800;','✖',()=>stopGame(false,'Race Exited')));
+    top.appendChild(p1); top.appendChild(p2); top.appendChild(rBtns); hud.appendChild(top);
+    const mid=el('div','display:flex;justify-content:space-between;align-items:center;');
+    const spd=el('div','background:rgba(15,23,42,0.85);border:2px solid #38bdf8;border-radius:50%;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;');
+    const sb=el('b','font-size:17px;color:#38bdf8;','140'); sb.id='spdVal'; spd.appendChild(sb); spd.appendChild(el('small','font-size:9px;','KM/H'));
+    mid.appendChild(spd); mid.appendChild(el('span','background:rgba(15,23,42,0.85);border:1px solid #38bdf8;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:700;',['View: Theater Chase','View: Cockpit Hood','View: Drone Aerial'][cam]));
+    hud.appendChild(mid);
+    const ctrls=el('div','display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:10px;padding-bottom:10px;pointer-events:auto;');
+    const bL=el('button','height:72px;background:rgba(255,255,255,0.16);border:2px solid rgba(255,255,255,0.4);border-radius:16px;color:#fff;font-size:18px;font-weight:900;','◀ LEFT',()=>steer(-1)); bL.ontouchstart=(e)=>{e.preventDefault();steer(-1);};
+    const bN=el('button','height:72px;background:linear-gradient(135deg,#f43f5e,#ea580c);border:2px solid #fbbf24;border-radius:16px;color:#fff;font-size:14px;font-weight:900;','🔥 NITRO',nitro); bN.ontouchstart=(e)=>{e.preventDefault();nitro();};
+    const bR=el('button','height:72px;background:rgba(255,255,255,0.16);border:2px solid rgba(255,255,255,0.4);border-radius:16px;color:#fff;font-size:18px;font-weight:900;','RIGHT ▶',()=>steer(1)); bR.ontouchstart=(e)=>{e.preventDefault();steer(1);};
+    ctrls.appendChild(bL); ctrls.appendChild(bN); ctrls.appendChild(bR); hud.appendChild(ctrls); root.appendChild(hud);
+  }
+  else if(screen==='result'){
+    const m=el('div','background:#1e293b;border:2px solid #38bdf8;border-radius:20px;padding:22px;width:100%;max-width:340px;margin:auto;text-align:center;');
+    m.appendChild(el('h2','color:#fbbf24;margin-bottom:8px;',lastRes.w?'🏆 Victory!':'💥 Race Over'));
+    m.appendChild(el('p','font-size:14px;margin-bottom:16px;white-space:pre-line;',lastRes.msg+'\nScore: '+Math.floor(score)+' | Earned: +'+rCoins+' Coins'));
+    m.appendChild(el('button',btnCss+'background:#059669;width:100%;','Continue / కొనసాగండి',()=>{screen='menu';renderUI();}));
+    wrap.appendChild(m); root.appendChild(wrap);
+  }
+  else if(screen==='rate'){
+    const m=el('div','background:#1e293b;border:2px solid #38bdf8;border-radius:20px;padding:22px;width:100%;max-width:340px;margin:auto;text-align:center;');
+    m.appendChild(el('h2','color:#fbbf24;','⭐ Rate Turbo Street 3D')); m.appendChild(el('p','font-size:13px;margin:8px 0;','మీ రేటింగ్ ఇచ్చి +50 కాయిన్స్ పొందండి!'));
+    m.appendChild(el('div','font-size:28px;margin:12px 0;cursor:pointer;','⭐⭐⭐⭐⭐',doRate));
+    m.appendChild(el('button',btnCss+'background:#334155;width:100%;','Close',()=>{screen='menu';renderUI();}));
+    wrap.appendChild(m); root.appendChild(wrap);
+  }
+}
+renderUI(); let tk=0;
+function loop(){
+  requestAnimationFrame(loop); const playing=(screen==='play'), gar=(screen==='gar');
+  const sp=playing?(0.8*CARS[st.sel].s*(nit?1.65:1)):(gar?0:0.25);
+  if(has3D){
+    stripes.forEach(s=>{s.position.z+=sp;if(s.position.z>15)s.position.z-=150;}); props.forEach(p=>{p.position.z+=sp;if(p.position.z>15)p.position.z-=140;});
+    if(rain.visible){rain.position.y-=0.7;if(rain.position.y<-10)rain.position.y=6;}
+    if(gar){pCar.rotation.y+=0.025;camera.position.lerp(new THREE.Vector3(0,3.1,8),0.12);camera.lookAt(0,0.8,3.2);} else if(!playing){camera.position.lerp(new THREE.Vector3(0,5,9.2),0.1);camera.lookAt(0,1.2,-10);}
+  }
+  if(playing){
+    score+=sp*0.6; const hBox=document.getElementById('hScoreBox'), svEl=document.getElementById('spdVal'); if(hBox) hBox.textContent='Score: '+Math.floor(score)+' | 🪙 '+rCoins; if(svEl) svEl.textContent=Math.round(135*CARS[st.sel].s*(nit?1.65:1));
+    if(eOsc&&actx) try{eOsc.frequency.setTargetAtTime(nit?115:(62*CARS[st.sel].s),actx.currentTime,0.1);}catch(e){}
+    if(has3D){
+      const tx=lane*3.3, dx=tx-pCar.position.x; pCar.position.x+=dx*0.22; pCar.rotation.z=-dx*0.08;
+      if(cam===0){camera.position.lerp(new THREE.Vector3(pCar.position.x*0.5,4.8,nit?10.5:9),0.12);camera.lookAt(pCar.position.x*0.4,1.2,-12);}
+      else if(cam===1){camera.position.set(pCar.position.x,1.65,pCar.position.z-0.5);camera.lookAt(pCar.position.x,1.3,-25);}
+      else{camera.position.lerp(new THREE.Vector3(0,14.5,11),0.12);camera.lookAt(0,0,-10);}
+      if(mode==='police') cop.position.x+=(pCar.position.x-cop.position.x)*0.09; if(mode==='drag') rival.position.z=2+Math.sin(Date.now()*0.0035)*4;
+      tk++; if(tk%42===0) spCn(); if(tk%68===0&&mode!=='rush') spTr();
+      for(let i=cns.length-1;i>=0;i--){ const c=cns[i]; c.position.z+=sp; c.rotation.z+=0.1; if(Math.abs(c.position.z-pCar.position.z)<2.1&&Math.abs(c.position.x-pCar.position.x)<1.45){rCoins+=10;sfx('coin');scene.remove(c);cns.splice(i,1);} else if(c.position.z>14){scene.remove(c);cns.splice(i,1);} }
+      for(let i=obs.length-1;i>=0;i--){ const o=obs[i]; o.position.z+=sp*0.62; if(Math.abs(o.position.z-pCar.position.z)<2.8&&Math.abs(o.position.x-pCar.position.x)<1.35){ if(nit){rCoins+=15;sfx('coin');scene.remove(o);obs.splice(i,1);} else{stopGame(false,'Crashed into highway traffic!');break;} } else if(o.position.z>15){scene.remove(o);obs.splice(i,1);} }
+    }
+  }
+  if(has3D) renderer.render(scene,camera);
+}
+lp(); window.addEventListener('resize',()=>{if(!has3D)return;camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+
 
