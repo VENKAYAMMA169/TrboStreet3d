@@ -1,6 +1,7 @@
+
 {
-  "appId": "com.venkayamma.turbostreet3d",
-  "appName": "Turbo Street 3D",
+  "appId": "com.venkayamma.turbostreetracing",
+  "appName": "Turbo Street Racing 3D",
   "webDir": "www",
   "bundledWebRuntime": false
 }
